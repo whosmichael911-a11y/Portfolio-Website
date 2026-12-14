@@ -7,7 +7,7 @@
     <script src="js/navigation.js?v=4"></script>
     <link rel="preload" href="fonts/roboto-v51-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/roboto-v51-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=26">
+    <link rel="stylesheet" href="css/styles.css?v=29">
     <title>Michael Han</title>
 </head>
 <body>
@@ -103,10 +103,91 @@
             </div>
         </section>
 
+        <section class="work-section section-wrap" id="data-ventures">
+            <div class="section-heading">
+                <div>
+                    <p class="section-index">02 / Maps &amp; tools</p>
+                    <h2>Data &amp; Ventures</h2>
+                </div>
+            </div>
+
+            <div class="project-grid">
+                <article>
+                    <img src="assets/projects/oakland-pci.webp" width="1440" height="900" loading="lazy" alt="Oakland streets around Lake Merritt colored by pavement condition">
+                    <p class="section-index">Data journalism · R / Shiny / Leaflet</p>
+                    <h3>Oakland Pavement Map</h3>
+                    <p>I built a map to compare Oakland’s pavement ratings with residents’ 311 reports, pothole damage claims and the city’s paving progress.</p>
+                    <div class="project-actions">
+                        <button class="story-download" type="button" data-preview="oakland-preview" aria-haspopup="dialog">Preview map</button>
+                    </div>
+                </article>
+                <article>
+                    <img src="assets/projects/findit.webp" width="680" height="425" loading="lazy" alt="Illustration of two phones showing Findit navigation and Road Vibration Beta">
+                    <p class="section-index">Founder · Navigation app</p>
+                    <h3>Findit</h3>
+                    <p>I founded Findit to help Oakland drivers avoid pothole damage. It compares routes using 311 reports. Road Vibration (Beta) uses phone sensors to record how bumpy <span class="keep-together">a ride is. <button class="project-more" type="button" data-preview="findit-preview" aria-haspopup="dialog" aria-label="See more about Findit">See more</button></span></p>
+                    <div class="project-actions">
+                        <a class="story-download" href="https://finditroads.com/" target="_blank" rel="noopener noreferrer">Visit Findit</a>
+                    </div>
+                </article>
+            </div>
+
+            <dialog class="project-preview" id="oakland-preview" aria-labelledby="map-title" closedby="any">
+                <form method="dialog">
+                    <h3 id="map-title">Oakland Pavement Map</h3>
+                    <button class="arrow-circle" aria-label="Close map preview">×</button>
+                    <a class="story-download" href="https://mlhan2002.shinyapps.io/pci_visualization_interactive_ONEMAP/" target="_blank" rel="noopener noreferrer">Open interactive map</a>
+                </form>
+                <div class="map-choices" role="radiogroup" aria-label="Map layer">
+                    <label><input type="radio" name="layer" value="map-pci" checked>Street conditions</label>
+                    <label><input type="radio" name="layer" value="map-311">311 reports</label>
+                    <label><input type="radio" name="layer" value="map-claims">Damage claims</label>
+                    <label><input type="radio" name="layer" value="map-paving">Paving progress</label>
+                </div>
+                <div aria-live="polite">
+                    <figure id="map-pci">
+                        <a href="assets/projects/oakland-pci.webp" target="_blank" rel="noopener"><img src="assets/projects/oakland-pci.webp" width="1440" height="900" loading="lazy" alt="Enlarge the pavement ratings map of central Oakland"></a>
+                        <figcaption>Each line represents a street segment. The Pavement Condition Index (PCI) runs from 0 to 100. Red indicates worse pavement and green indicates better pavement.
+                            <small>Oakland P-TAP 25 · Street ratings cover entire segments and cannot locate individual potholes.</small>
+                        </figcaption>
+                    </figure>
+                    <figure id="map-311" hidden>
+                        <a href="assets/projects/oakland-311.webp" target="_blank" rel="noopener"><img src="assets/projects/oakland-311.webp" width="1440" height="900" loading="lazy" alt="Enlarge the map of open 311 reports and average days to recorded closure"></a>
+                        <figcaption>Pink dots mark pothole and depression reports listed as open. Colored lines show average days to recorded closure on blocks with at least five usable closed requests. A closure date alone can’t tell us when crews made a repair.
+                            <small>Oakland 311 · 2013–2026</small>
+                        </figcaption>
+                    </figure>
+                    <figure id="map-claims" hidden>
+                        <a href="assets/projects/oakland-claims.webp" target="_blank" rel="noopener"><img src="assets/projects/oakland-claims.webp" width="1440" height="900" loading="lazy" alt="Enlarge the map of pothole damage claims and clusters"></a>
+                        <figcaption>Purple dots mark reported claim locations. Rings group five or more claims within 100 meters of one another. Some locations are approximate, and multiple claims can involve different potholes.
+                            <small>City of Oakland · Pothole damage claims opened in 2010–2026</small>
+                        </figcaption>
+                    </figure>
+                    <figure id="map-paving" hidden>
+                        <a href="assets/projects/oakland-paving.webp" target="_blank" rel="noopener"><img src="assets/projects/oakland-paving.webp" width="1440" height="900" loading="lazy" alt="Enlarge the map of completed, funded and planned paving projects"></a>
+                        <figcaption>Green marks streets OakDOT listed as paved. Blue marks streets with funding that were awaiting paving. Purple marks future projects still awaiting funding.
+                            <small>Oakland Department of Transportation · November 11, 2026 snapshot</small>
+                        </figcaption>
+                    </figure>
+                </div>
+            </dialog>
+
+            <dialog class="project-preview" id="findit-preview" aria-labelledby="findit-title" closedby="any">
+                <form method="dialog">
+                    <h3 id="findit-title">Findit</h3>
+                    <button class="arrow-circle" aria-label="Close Findit project">×</button>
+                </form>
+                <p><strong>What if you could check for reported potholes before leaving home?</strong> I founded Findit to give Oakland drivers another way to choose a route.</p>
+                <p><strong>Comparing routes.</strong> Findit compares open 311 reports along possible routes. A report can flag a potential hazard, but it can’t confirm a pothole is still there. I plan to add community contributions to help keep the map up to date.</p>
+                <p><strong>Road Vibration (Beta).</strong> A phone’s motion sensors record vibrations along a drive. Drivers can review the trip and decide whether to share it. The readings reflect the ride and can vary with the car, speed and phone mount.</p>
+                <a class="story-download" href="https://finditroads.com/" target="_blank" rel="noopener noreferrer">Visit Findit <span aria-hidden="true">↗</span></a>
+            </dialog>
+        </section>
+
         <section class="work-section section-wrap" id="visual-work">
             <div class="section-heading">
                 <div>
-                    <p class="section-index">02 / Images in motion</p>
+                    <p class="section-index">03 / Images in motion</p>
                     <h2>Visual Work</h2>
                 </div>
             </div>
@@ -179,7 +260,7 @@
         <section class="film-section section-wrap" id="films">
             <div class="section-heading">
                 <div>
-                    <p class="section-index">03 / The moving image</p>
+                    <p class="section-index">04 / The moving image</p>
                     <h2>Films</h2>
                 </div>
             </div>
@@ -237,7 +318,7 @@
         </section>
 
         <section class="contact-section section-wrap" id="contact">
-            <p class="section-index">04 / Contact</p>
+            <p class="section-index">05 / Contact</p>
             <div class="contact-content">
                 <h2>Have a story<br>in mind?</h2>
                 <a class="contact-link" href="mailto:tianxiao.han@icloud.com">tianxiao.han@icloud.com <span aria-hidden="true">↗</span></a>
@@ -247,11 +328,24 @@
 
     <footer class="site-footer section-wrap">
         <span>© 2026 Michael Han</span>
-        <span>Journalism · Visual Work · Films</span>
+        <span>Journalism · Data &amp; Ventures · Visual Work · Films</span>
         <a href="#home">Back to top ↑</a>
     </footer>
 
     <script src="js/carousels.js?v=1"></script>
     <script src="js/journalism.js?v=3"></script>
+    <script>
+        document.querySelectorAll('[data-preview]').forEach(button => {
+            const preview = document.getElementById(button.dataset.preview);
+            button.addEventListener('click', () => preview.showModal());
+        });
+
+        const mapPreview = document.getElementById('oakland-preview');
+        mapPreview.addEventListener('change', event => {
+            mapPreview.querySelectorAll('figure').forEach(layer => {
+                layer.hidden = layer.id !== event.target.value;
+            });
+        });
+    </script>
 </body>
 </html>
