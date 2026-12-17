@@ -220,26 +220,6 @@ img {
     padding-block: clamp(60px, 8vw, 110px) 140px;
 }
 
-.about-label {
-    align-items: center;
-    color: var(--muted);
-    display: flex;
-    font-size: 11px;
-    gap: 12px;
-    letter-spacing: 0.12em;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-}
-
-.about-label::before {
-    background: var(--text);
-    border-radius: 50%;
-    box-shadow: 0 0 16px #ffffff40;
-    content: "";
-    height: 8px;
-    width: 8px;
-}
-
 .about-intro h1 {
     font-size: clamp(32px, 4.4vw, 56px);
     font-weight: 500;
@@ -252,109 +232,245 @@ img {
     color: var(--muted);
     font-size: 19px;
     line-height: 1.6;
-    margin: 0 0 64px auto;
+    margin: 0 0 0 auto;
     max-width: 580px;
 }
 
-.about-story {
-    align-items: start;
-    display: grid;
-    gap: 48px clamp(40px, 7vw, 100px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.about-column {
-    display: grid;
-    gap: 48px;
-}
-
-.about-column-offset {
-    padding-top: 96px;
-}
-
-.about-photo {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    overflow: hidden;
-    position: relative;
-}
-
-.about-photo img {
-    height: 100%;
-    inset: 0;
-    object-fit: cover;
-    object-position: center;
-    position: absolute;
+.about-page img {
     width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: clamp(16px, 2.5vw, 24px);
 }
 
-.about-photo-profile img {
-    object-position: 36% 50%;
+.about-photo { margin: 0; min-width: 0; }
+
+.about-photo figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-.about-photo-portrait {
+.about-on-set { display: grid; }
+.about-on-set figure { grid-area: 1 / 1; }
+.about-on-set figure:first-child > :first-child { width: 91%; }
+.about-on-set figure:first-child figcaption { width: 50%; }
+.about-on-set figure:last-child { margin: 50% 0 0 54%; }
+
+.about-on-set figure:last-child img {
     aspect-ratio: 4 / 5;
+    object-position: center top;
+    box-shadow: 0 10px 32px #0006;
 }
 
-.about-photo-landscape {
-    aspect-ratio: 3 / 4;
+.about-story {
+    --photo-gap: clamp(14px, 2vw, 24px);
+    --section-gap: clamp(60px, 8vw, 108px);
+    display: grid;
+    gap: var(--section-gap);
+    margin-top: clamp(40px, 5vw, 68px);
 }
 
-.about-mission {
-    grid-column: 1 / -1;
-    justify-self: center;
-    max-width: 680px;
-    padding-top: 16px;
-    text-align: center;
+.about-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .about-row { grid-template-columns: 1.1fr 1fr; }
+    .about-row:nth-child(even) { grid-template-columns: 1fr 1.1fr; }
+}
+
+.about-story h2,
+.about-story p {
+    margin: 0;
 }
 
 .about-story h2 {
     font-size: 23px;
-    font-weight: 500;
     letter-spacing: -0.025em;
     line-height: 1.25;
-    margin-bottom: 20px;
 }
 
 .about-story p {
     color: var(--muted);
     font-size: 17px;
     line-height: 1.7;
-    margin-bottom: 20px;
 }
 
-.about-story p:last-child {
-    margin-bottom: 0;
+.about-story h2 + p,
+.about-row p + p { margin-top: 20px; }
+
+.about-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--photo-gap);
 }
+
+.about-events { grid-template-columns: 9fr 8fr; }
+.about-visit { grid-template-columns: 9fr 16fr; }
+.about-reporting {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+}
+.about-visit figure:first-child,
+.about-reporting figure:last-child { margin-top: 18%; }
+
+.about-mission {
+    display: grid;
+    gap: clamp(26px, 4vw, 48px);
+    text-align: center;
+}
+
+.about-mission > div:first-child { max-width: 680px; margin-inline: auto; }
+.family-gallery {
+    min-width: 0;
+    margin: 0;
+}
+
+.family-photos {
+    display: flex;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: clamp(16px, 2.5vw, 24px);
+}
+
+.family-photos > :is(img, button) {
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.family-photos img { height: 100%; }
+
+.photo-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.photo-open:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+
+.lightbox {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+}
+
+.lightbox::backdrop { background: rgb(0 0 0 / 94%); }
+.lightbox figure {
+    margin: 0 auto;
+    width: min(98%, 1800px);
+    max-height: calc(100dvh - 136px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lightbox img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.lightbox figcaption {
+    margin-inline: auto;
+    width: min(92%, 800px);
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.lightbox .arrow-circle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    color: inherit;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .family-photos { scroll-behavior: smooth; }
+
+    .lightbox,
+    .lightbox::backdrop {
+        transition: opacity 220ms ease-out;
+    }
+
+    .lightbox.closing,
+    .lightbox.closing::backdrop { opacity: 0; }
+
+    .lightbox figure {
+        transition: transform 350ms cubic-bezier(.2, .8, .25, 1);
+    }
+
+    @starting-style {
+        .lightbox[open],
+        .lightbox[open]::backdrop { opacity: 0; }
+        .lightbox[open] figure { transform: scale(.94); }
+    }
+}
+
+.family-gallery figcaption,
+.family-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+}
+
+.family-gallery figcaption {
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.family-controls {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.family-controls button {
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+}
+
+.family-controls button:disabled { opacity: 0.4; cursor: default; }
+.family-controls button:enabled:hover { background: var(--text); color: var(--background); }
 
 @media (max-width: 650px) {
-    .about-page {
-        padding-bottom: 80px;
-    }
-
-    .about-lead {
-        font-size: 17px;
-        margin-bottom: 48px;
-    }
-
-    .about-story {
-        grid-template-columns: 1fr;
-        row-gap: 40px;
-    }
-
-    .about-column {
-        gap: 40px;
-    }
-
-    .about-column-offset {
-        padding-top: 0;
-    }
-
-    .about-photo {
-        border-radius: 16px;
-    }
-
+    .family-gallery figcaption { flex-direction: column-reverse; }
+    .about-page { padding-bottom: 80px; }
+    .about-lead { font-size: 17px; }
+    .about-row, .about-pair { grid-template-columns: 1fr; }
+    .about-row > figure { order: 1; }
+    .about-visit figure:first-child { width: 68%; margin-top: 0; }
+    .about-reporting figure:last-child { width: 68%; margin: 0 0 0 auto; }
 }
 
 .contact-link span {
@@ -552,7 +668,7 @@ h3 {
 }
 
 .story-card:hover .story-image img,
-.visual-card:hover img {
+.visual-card:has(.visual-card-link):hover img {
     transform: scale(1.035);
 }
 
@@ -750,7 +866,7 @@ h3 {
 .visual-grid {
     display: grid;
     gap: 24px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .visual-card {
@@ -776,6 +892,16 @@ h3 {
     background: var(--surface);
 }
 
+button.visual-card-link {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    outline-offset: -4px;
+}
+
 .visual-card::after {
     background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.7));
     content: "";
@@ -799,6 +925,8 @@ h3 {
     right: 22px;
     z-index: 1;
 }
+
+.visual-card > .visual-overlay { bottom: 32px; }
 
 .visual-overlay > span:first-child {
     font-size: 10px;
@@ -946,10 +1074,6 @@ h3 {
 
     .journalism-grid {
         grid-template-columns: 1fr;
-    }
-
-    .visual-grid {
-        grid-template-columns: 1fr 1fr;
     }
 
     .visual-card-wide {
@@ -1151,7 +1275,7 @@ h3 {
 
 .media-carousel-dots {
     align-items: center;
-    bottom: 29px;
+    bottom: 14px;
     display: flex;
     gap: 5px;
     left: 50%;
@@ -1219,6 +1343,18 @@ h3 {
 
 .visual-overlay {
     z-index: 2;
+}
+
+.fung-card { container-type: inline-size; }
+
+.fung-cover {
+    display: grid;
+    place-items: center;
+    padding-bottom: 14%;
+    background: radial-gradient(ellipse at top right, #376986, #103452 55%, #091d30);
+    color: #f5d291;
+    font: 11cqw Georgia, serif;
+    letter-spacing: -0.05em;
 }
 
 .film-row {
@@ -1558,7 +1694,7 @@ h3 {
 }
 
 .project-more:hover { color: #fff; }
-html:has(.project-preview[open]) { overflow: hidden; }
+html:has(dialog[open]) { overflow: hidden; }
 
 .project-preview {
     width: min(720px, 94vw);
@@ -1591,7 +1727,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
     font-size: 24px;
 }
 
-.project-preview a:has(img) { cursor: zoom-in; }
+#oakland-preview a:has(img) { cursor: zoom-in; }
 .project-preview strong { color: var(--text); }
 
 .project-preview small {
@@ -1600,6 +1736,45 @@ html:has(.project-preview[open]) { overflow: hidden; }
     margin-top: 10px;
     font-size: 13px;
 }
+
+#fung-preview {
+    --inset: clamp(16px, 3vw, 32px);
+    width: min(1040px, 94vw);
+    padding-top: 0;
+    scroll-padding-top: 105px;
+}
+
+#fung-preview form {
+    position: sticky;
+    top: 0;
+    padding: var(--inset) 0 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.fung-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 28px 20px;
+    margin-bottom: 32px;
+}
+
+.fung-videos a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.35;
+}
+
+#fung-preview .fung-videos img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 0 4px;
+}
+
+.fung-videos small { margin-top: auto; }
+.fung-videos a:is(:hover, :focus-visible) strong { text-decoration: underline; }
 
 .map-choices {
     display: grid;

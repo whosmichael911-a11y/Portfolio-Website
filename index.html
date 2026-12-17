@@ -7,7 +7,7 @@
     <script src="js/navigation.js?v=4"></script>
     <link rel="preload" href="fonts/roboto-v51-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/roboto-v51-latin-500.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=29">
+    <link rel="stylesheet" href="css/styles.css?v=35">
     <title>Michael Han</title>
 </head>
 <body>
@@ -116,9 +116,9 @@
                     <img src="assets/projects/oakland-pci.webp" width="1440" height="900" loading="lazy" alt="Oakland streets around Lake Merritt colored by pavement condition">
                     <p class="section-index">Data journalism · R / Shiny / Leaflet</p>
                     <h3>Oakland Pavement Map</h3>
-                    <p>I built a map to compare Oakland’s pavement ratings with residents’ 311 reports, pothole damage claims and the city’s paving progress.</p>
+                    <p>I built a map to compare Oakland’s pavement ratings with residents’ 311 reports, pothole damage claims and the city’s <span class="keep-together">paving progress. <button class="project-more" type="button" data-preview="oakland-preview" aria-haspopup="dialog" aria-label="See more about the Oakland Pavement Map">See more</button></span></p>
                     <div class="project-actions">
-                        <button class="story-download" type="button" data-preview="oakland-preview" aria-haspopup="dialog">Preview map</button>
+                        <a class="story-download" href="https://mlhan2002.shinyapps.io/pci_visualization_interactive_ONEMAP/" target="_blank" rel="noopener noreferrer">Explore the map here</a>
                     </div>
                 </article>
                 <article>
@@ -250,11 +250,100 @@
                         <button class="media-carousel-button" type="button" data-carousel-next aria-label="Next Veronica image">→</button>
                     </div>
                     <div class="media-carousel-dots" aria-label="Veronica image selector"></div>
-                    <a class="visual-card-link" href="#films" aria-label="View Veronica work">
-                        <div class="visual-overlay"><span>Trailer</span><strong>Veronica</strong><span class="arrow-circle" aria-hidden="true">↗</span></div>
-                    </a>
+                    <div class="visual-overlay"><span>Trailer</span><strong>Veronica</strong></div>
+                </div>
+                <div class="visual-card fung-card" data-carousel="visual" aria-label="Fung Institute image carousel">
+                    <div class="media-window media-carousel">
+                        <div class="media-carousel-track">
+                            <div class="media-carousel-slide fung-cover">UC Berkeley</div>
+                            <div class="media-carousel-slide"><img src="https://i.ytimg.com/vi/S5ZjgdTBSdM/maxresdefault.jpg" loading="lazy" alt=""></div>
+                            <div class="media-carousel-slide"><img src="https://i.ytimg.com/vi/xImZ725VYEU/maxresdefault.jpg" loading="lazy" alt=""></div>
+                            <div class="media-carousel-slide"><img src="https://i.ytimg.com/vi/64RKq-PRu3Q/maxresdefault.jpg" loading="lazy" alt=""></div>
+                            <div class="media-carousel-slide"><img src="https://i.ytimg.com/vi/G5BsSmbAeSg/maxresdefault.jpg" loading="lazy" alt=""></div>
+                            <div class="media-carousel-slide"><img src="https://i.ytimg.com/vi/oDPE63msSCM/maxresdefault.jpg" loading="lazy" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="media-carousel-controls" aria-label="Fung Institute image controls">
+                        <button class="media-carousel-button" type="button" data-carousel-prev aria-label="Previous Fung Institute image">←</button>
+                        <button class="media-carousel-button" type="button" data-carousel-next aria-label="Next Fung Institute image">→</button>
+                    </div>
+                    <div class="media-carousel-dots" aria-label="Fung Institute image selector"></div>
+                    <button class="visual-card-link" type="button" data-preview="fung-preview" aria-haspopup="dialog" aria-label="See my video work at the Fung Institute">
+                        <span class="visual-overlay"><span>Videographer &amp; Editor</span><strong>Fung Institute</strong><span class="arrow-circle" aria-hidden="true">↗</span></span>
+                    </button>
                 </div>
             </div>
+
+            <dialog class="project-preview" id="fung-preview" aria-labelledby="fung-title" closedby="any">
+                <form method="dialog">
+                    <h3 id="fung-title">Fung Institute</h3>
+                    <button class="arrow-circle" aria-label="Close Fung Institute preview">×</button>
+                </form>
+                <p>Selected work for UC Berkeley’s Fung Institute for Engineering Leadership. Choose a video to watch on YouTube.</p>
+                <div class="fung-videos">
+                    <a href="https://youtu.be/S5ZjgdTBSdM" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/S5ZjgdTBSdM/maxresdefault.jpg" alt="" loading="lazy">
+                        <strong>Student Spotlight: Keshav Tiwari, MEng ’27 (EECS)</strong>
+                        <small>Filmed &amp; edited</small>
+                    </a>
+                    <a href="https://youtu.be/xImZ725VYEU" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/xImZ725VYEU/maxresdefault.jpg" alt="" loading="lazy">
+                        <strong>Student Spotlight: Louis Labesse, MEng ’27 (ME)</strong>
+                        <small>Filmed &amp; edited</small>
+                    </a>
+                    <a href="https://youtu.be/64RKq-PRu3Q" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/64RKq-PRu3Q/maxresdefault.jpg" alt="" loading="lazy">
+                        <strong>Student Spotlight: Jack Hogan, MEng ’27 (BioE)</strong>
+                        <small>Filmed &amp; edited</small>
+                    </a>
+                    <a href="https://youtu.be/G5BsSmbAeSg" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/G5BsSmbAeSg/maxresdefault.jpg" alt="" loading="lazy">
+                        <strong>Student Spotlight: Ethan Myrick, MEng ’27 (ME)</strong>
+                        <small>Filmed &amp; edited</small>
+                    </a>
+                    <a href="https://youtu.be/3Pw-FN_qxHE" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/3Pw-FN_qxHE/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight on Roy Yu, MEng ’18 (MSE)</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/SLSU50olm3o" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/SLSU50olm3o/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight on Aaron Blotnick, MEng ’17 (BioE)</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/32Guud-oK0w" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/32Guud-oK0w/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight on Agathe Solans, MEng ’25 (BioE)</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/3bqV1E9fO-c" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/3bqV1E9fO-c/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight on Suneesh Kaul, MEng ’14 (IEOR)</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/BwoUlhggbfk" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/BwoUlhggbfk/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>2026 Fung Fellowship Project Spotlight: Opioid Industry Documents Archive (OIDA)</strong>
+                        <small>Cinematography only</small>
+                    </a>
+                    <a href="https://youtu.be/iUzK7t_Soto" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/iUzK7t_Soto/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Berkeley MEng: What Helps a Candidate Stand Out?</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/6YUxs7Jgj4s" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/6YUxs7Jgj4s/hqdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight: Kai Schuster, MEng ’25 (MSE)</strong>
+                        <small>Editing only</small>
+                    </a>
+                    <a href="https://youtu.be/oDPE63msSCM" target="_blank" rel="noopener noreferrer">
+                        <img src="https://i.ytimg.com/vi/oDPE63msSCM/maxresdefault.jpg" alt="" loading="lazy">
+                        <strong>Alumni Spotlight: Max Monange, MEng ’22 (NE)</strong>
+                        <small>Filmed &amp; edited</small>
+                    </a>
+                </div>
+                <a class="story-download" href="https://www.youtube.com/@FungInstitute" target="_blank" rel="noopener noreferrer">View the full YouTube channel</a>
+            </dialog>
         </section>
 
         <section class="film-section section-wrap" id="films">
@@ -337,7 +426,10 @@
     <script>
         document.querySelectorAll('[data-preview]').forEach(button => {
             const preview = document.getElementById(button.dataset.preview);
-            button.addEventListener('click', () => preview.showModal());
+            button.addEventListener('click', () => {
+                preview.showModal();
+                preview.scrollTop = 0;
+            });
         });
 
         const mapPreview = document.getElementById('oakland-preview');
